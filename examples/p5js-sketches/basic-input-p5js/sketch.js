@@ -1,58 +1,35 @@
 // Serial Bridge Example - P5.js Sketch
-// This sketch test if any data is coming from Arduino via the Bridge
+// The same sketch as the README's Quick Start: a circle that follows a sensor
 
 let bridge;
 let sensorValue = 0;
-let isConnected = false;
-let connectionStatus = 'disconnected';
+let size = 0;
 
 function setup() {
-    let canvas = createCanvas(400, 400);
-    canvas.parent('canvas-container');
-    // Connect to Serial Bridge
-    bridge = new SerialBridge(); // Auto-detects URL from socket.io script
-    // OR: bridge = new SerialBridge('http://localhost:3000');
+  let canvas = createCanvas(600, 240);
+  canvas.parent('canvas-container');
 
-    // Listen for data from device_1
-    bridge.onData('device_1', (data) => {
-        sensorValue = parseInt(data);
-    });
+  // Connect to Serial Bridge
+  bridge = new SerialBridge();
+  // Or: new SerialBridge('http://localhost:3000')
 
-    // Listen for connection status changes
-    bridge.onStatus('device_1', (status, port) => {
-        connectionStatus = status;
-        isConnected = (status === 'connected');
-        console.log(`Arduino status: ${status} on ${port}`);
-    });
-
-    console.log('P5.js sketch initialized');
-    console.log('Waiting for Arduino data...');
+  // Listen for data from device_1
+  bridge.onData('device_1', (data) => {
+    sensorValue = parseInt(data);
+  });
 }
 
 function draw() {
-    background(220);
+  background(20);
 
-    // Connection status indicator
-    let statusColor = isConnected ? color(16, 185, 129) : color(239, 68, 68);
-    fill(statusColor);
-    circle(width / 2, 55, 12);
+  // Ease the size towards the sensor value
+  let target = map(sensorValue, 0, 1023, 10, 220);
+  size = lerp(size, target, 0.2);
 
-    textSize(12);
-    fill(150);
-    text(connectionStatus.toUpperCase(), width / 2, 75);
+  noStroke();
+  fill(255);
+  circle(width / 2, height / 2, size);
 
-    if (isConnected) {
-        // Visualize the sensor data
-        fill(0, 255, 0);
-        let s = map(sensorValue, 0, 1023, 0, height);
-        ellipse(width / 2, height / 2, s, s);
-
-        fill(0);
-        textAlign(CENTER, CENTER);
-        text(`Value: ${sensorValue}`, width / 2, height / 2);
-    }
-    else {
-        textSize(12);
-        text('Make sure Serial Bridge is running and device_1 is connected', width / 2, height / 2 + 10);
-    }
+  fill(150);
+  text(`Value: ${sensorValue}`, 10, 20);
 }

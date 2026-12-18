@@ -2,7 +2,7 @@
 
 This folder contains examples demonstrating how to use the Serial Bridge with P5.js and Arduino.
 
-## 📁 Contents
+## Contents
 
 ### `/touchdesigner/`
 
@@ -197,7 +197,7 @@ Example Arduino sketches compatible with the Bridge.
 - Implements Nordic UART Service (NUS)
 - Compatible with standard ESP32 dev boards
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Step 1: Arduino Setup
 
@@ -232,7 +232,7 @@ bridge.onData("device_1", (data) => {
 });
 ```
 
-## 📚 Client Library Reference
+## Client Library Reference
 
 The `serial-bridge.js` library provides a simple API for communication:
 
@@ -274,14 +274,14 @@ bridge.connectSerial('device_1', '/dev/ttyUSB0');
 await bridge.disconnectSerial("device_1");
 ```
 
-## 🐻 Creating Custom Examples
+## Creating Custom Examples
 
 1. Duplicate the `basic-input-p5js` folder
 2. Modify `sketch.js` to implement your logic
 3. Upload an Arduino sketch that sends the required data
 4. Connect everything via the Bridge app
 
-## 💡 Best Practices
+## Best Practices
 
 - **Baud Rate:** Ensure Arduino baud rate (default 9600) matches the Bridge connection.
 - **Data Format:** Send simple values (numbers or short strings) for best performance.
@@ -289,7 +289,7 @@ await bridge.disconnectSerial("device_1");
 - **Multiple Arduinos:** Each connection has its own ID (`device_1`, `device_2`, …). Use the matching ID in your sketch.
 - **Debugging:** Use the browser console and Bridge app logs to troubleshoot.
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 **Connection failed in P5.js?**
 
@@ -309,7 +309,7 @@ await bridge.disconnectSerial("device_1");
 - Use `Serial.println()` instead of `Serial.print()` to ensure proper line termination.
 - Send simple data formats.
 
-## 🎯 Next Steps
+## Next Steps
 
 - Explore [P5.js Examples](https://p5js.org/examples/)
 - Connect multiple Arduinos simultaneously
