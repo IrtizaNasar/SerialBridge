@@ -13,8 +13,9 @@
 </p>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/hero.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/hero-light.webp">
-  <img src="assets/docs/hero.webp" width="100%" alt="Two windows. In Serial Bridge, New Connection adds a card; the Arduino's port is picked and Connect pressed; the Data Preview lists knob readings, then switches to the Serial Plotter, where the knob's line rises and falls. Beside it, a browser runs the p5.js sketch, whose circle grows and shrinks with the knob.">
+  <img src="assets/docs/hero-light.webp" width="100%" alt="Two windows. In Serial Bridge, New Connection adds a card; the Arduino's port is picked and Connect pressed; the Data Preview lists knob readings, then switches to the Serial Plotter, where the knob's line rises and falls. Beside it, a browser runs the p5.js sketch, whose circle grows and shrinks with the knob." />
 </picture>
 
 Connecting an Arduino in Serial Bridge; the Serial Plotter and a p5.js sketch follow its knob.
@@ -74,8 +75,9 @@ Further guides: [Device profiles](docs/device-profiles.md) · [OSC and Python](d
 - **Cross-platform**: macOS, Windows and Linux
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/main-window.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/main-window-light.png">
-  <img src="assets/docs/main-window.png" width="100%" alt="The Serial Bridge window with USB, Bluetooth and RFID connections, and a live Serial Plotter showing a button and a potentiometer">
+  <img src="assets/docs/main-window-light.png" width="100%" alt="The Serial Bridge window with USB, Bluetooth and RFID connections, and a live Serial Plotter showing a button and a potentiometer" />
 </picture>
 
 Several devices at once, with a live Serial Plotter.
@@ -282,8 +284,9 @@ Include the client library in your HTML:
 > Serial Bridge serves `serial-bridge.js` itself, so there is nothing to download or copy. Keep the app running, and make sure the port in both script tags matches the **Server URL** in the sidebar (3000 by default).
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/server-url.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/server-url-light.png">
-  <img src="assets/docs/server-url.png" width="275" alt="The Server URL panel in the Serial Bridge sidebar">
+  <img src="assets/docs/server-url-light.png" width="275" alt="The Server URL panel in the Serial Bridge sidebar" />
 </picture>
 
 The Server URL, at the top of the sidebar.
@@ -328,8 +331,9 @@ function draw() {
 ```
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/sketch-running.webp">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/sketch-running-light.webp">
-  <img src="assets/docs/sketch-running.webp" width="100%" alt="Three windows: Serial Bridge connecting an Arduino and plotting its knob, the sketch.js code above, and a browser where the sketch's circle grows and shrinks with the knob.">
+  <img src="assets/docs/sketch-running-light.webp" width="100%" alt="Three windows: Serial Bridge connecting an Arduino and plotting its knob, the sketch.js code above, and a browser where the sketch's circle grows and shrinks with the knob." />
 </picture>
 
 The sketch above, running.
@@ -555,8 +559,9 @@ Sessions are saved as readable JSON:
 On MacBooks with a notch, Serial Bridge shows connection updates in a small notification that drops from the notch.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/notch-example.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/notch-example-light.png">
-  <img src="assets/docs/notch-example.png" width="600" alt="A Serial Bridge connection notification in the MacBook notch">
+  <img src="assets/docs/notch-example-light.png" width="600" alt="A Serial Bridge connection notification in the MacBook notch" />
 </picture>
 
 A connection notification in the MacBook notch.
@@ -581,8 +586,9 @@ The notification appears over full-screen apps (such as VS Code or a p5.js sketc
 Turn the notifications and their sounds on or off in **App Settings**:
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/docs/app-settings.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/docs/app-settings-light.png">
-  <img src="assets/docs/app-settings.png" width="100%" alt="Serial Bridge App Settings with the Dynamic Notch, Notch Sounds and Anonymous Analytics switches">
+  <img src="assets/docs/app-settings-light.png" width="100%" alt="Serial Bridge App Settings with the Dynamic Notch, Notch Sounds and Anonymous Analytics switches" />
 </picture>
 
 App Settings, with the Dynamic Notch and Notch Sounds switches.
