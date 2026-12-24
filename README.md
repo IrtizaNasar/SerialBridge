@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/IrtizaNasar/SerialBridge/releases/latest"><img src="https://img.shields.io/github/v/release/IrtizaNasar/SerialBridge?label=release&style=flat&labelColor=1a1a1a&color=2b2b2b" alt="Latest release" /></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-2b2b2b?style=flat&labelColor=1a1a1a&color=2b2b2b" alt="Platforms: macOS, Windows, Linux" />
+  <a href="#installation"><img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-2b2b2b?style=flat&labelColor=1a1a1a&color=2b2b2b" alt="Platforms: macOS, Windows, Linux" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Free%20for%20Individuals%20%7C%20Commercial%20for%20Organisations-2b2b2b?style=flat&labelColor=1a1a1a&color=2b2b2b" alt="Licence: free for individuals, commercial for organisations" /></a>
 </p>
 
@@ -206,7 +206,7 @@ sudo modprobe -r pn533_usb
 
 1. Open Serial Bridge.
 2. Click **New Connection**.
-3. Choose the connection type:
+3. Choose the **Connection Type**:
    - **USB (Serial)**: For devices connected by USB cable
    - **Bluetooth**: For Bluetooth Low Energy (BLE) devices
    - **RFID (NFC)**: For USB NFC readers (see [RFID / NFC readers](#rfid--nfc-readers))
@@ -231,7 +231,7 @@ sudo modprobe -r pn533_usb
 Once connected, the card's **Data Preview** shows each message as it arrives. Switch it to the plotter to see the numbers as a graph: see [Serial Monitor and Plotter](#serial-monitor-and-plotter).
 
 > [!NOTE]
-> **Connection IDs**: Each new connection gets the next free ID (`device_1`, `device_2`, …), shown on its card. Your sketch uses this ID to choose which device to listen to. You can rename it by clicking the ID on the card (while disconnected); use the same name in your sketch. IDs are case-sensitive.
+> **Connection IDs**: Each new connection gets the next free ID (`device_1`, `device_2`, …), shown on its card. Your sketch uses this ID to choose which device to listen to. You can rename it in the card's **Device ID** box at any time; use the same name in your sketch. IDs can use letters, numbers and `_` (a space becomes `_` as you type) and are case-sensitive.
 
 ### 2. Upload an Arduino sketch
 
@@ -366,7 +366,7 @@ There are two ways to use Bluetooth with Serial Bridge, depending on your hardwa
 *   **In Serial Bridge:** Treat it like a USB connection.
     1.  Pair the device in your computer's Bluetooth settings.
     2.  In Serial Bridge, click **New Connection**.
-    3.  Choose **USB (Serial)**, not Bluetooth.
+    3.  Set **Connection Type** to **USB (Serial)**, not Bluetooth.
     4.  Select the device's port from the list.
 
 **2. Bluetooth Low Energy (BLE): Arduino Uno R4 WiFi, Nano 33 BLE, ESP32**
@@ -375,7 +375,7 @@ There are two ways to use Bluetooth with Serial Bridge, depending on your hardwa
 *   **In Serial Bridge:** Use the Bluetooth connection type.
     1.  Upload a BLE example sketch, such as [`ble-uno-r4.ino`](examples/arduino-sketches/ble-uno-r4.ino).
     2.  In Serial Bridge, click **New Connection**.
-    3.  Choose **Bluetooth**.
+    3.  Set **Connection Type** to **Bluetooth**.
     4.  Click **Scan**, select your device, and click **Connect**.
 
 ## RFID / NFC readers
@@ -387,7 +387,7 @@ Serial Bridge reads NFC tags (cards, key fobs, stickers) with a USB reader that 
 ### Connecting a reader
 
 1. Plug in the reader.
-2. Click **New Connection** and choose **RFID (NFC)**.
+2. Click **New Connection** and set **Connection Type** to **RFID (NFC)**.
 3. Select the reader (click **Refresh** if you plugged it in just now) and click **Connect**.
 4. Hold a tag on the reader. The card shows the tag's ID (UID) and type, and the ID appears in the Data Preview.
 
@@ -450,7 +450,7 @@ Serial Bridge can send your device data on to other software while you watch it 
 
 **OSC out** (TouchDesigner, Max/MSP, Ableton Live and others): open **OSC Settings** in the sidebar and turn on **Enable OSC Broadcasting**. Each message is sent to `127.0.0.1:3333` by default as `/serial` with `[deviceID, data]`. For TouchDesigner, drag [`SerialBridge_TD.tox`](examples/touchdesigner/SerialBridge_TD.tox) into your project and every device appears as CHOP channels.
 
-**OSC in**: turn on **Enable OSC Receiving** and send `/send` with `[deviceID, message]` to port `3334` to write a line to a USB device, for example to switch an LED.
+**OSC in**: turn on **Enable OSC Receiving** and send `/send` with `[deviceID, message]` to write a line to a USB device, for example to switch an LED from TouchOSC on a phone. OSC Settings shows the address and port to send to (port `3334` unless you change it). Anyone on the same network can send while Receiving is on, so in a shared classroom use your own port, or turn Receiving off when you're not using it.
 
 **Python**: connect with the `python-socketio` client and listen for `serial-data` events.
 
